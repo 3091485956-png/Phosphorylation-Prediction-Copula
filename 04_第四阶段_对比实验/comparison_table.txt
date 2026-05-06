@@ -1,0 +1,15 @@
+第四阶段 - 三个对比实验结果
+======================================================================
+
+                  Method  Dimension Balance      AUC  F1-score   G-mean
+    Baseline 1: Raw 450D        450    None 0.839768  0.585366 0.664251
+Baseline 2: 450D + SMOTE        450   SMOTE 0.850512  0.631884 0.705475
+      Ours: 21D + Copula         21  Copula 0.931719  0.849527 0.857837
+
+咱们版 vs Baseline 1:
+  AUC提升: +10.9%
+  F1提升:  +45.1%
+
+咱们版 vs Baseline 2:
+  AUC提升: +9.5%
+  F1提升:  +34.4%

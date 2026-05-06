@@ -1,0 +1,24 @@
+第四阶段实验设计说明
+
+目的
+验证我们的方法（21维加Gaussian Copula加级联特征筛选）相比传统基线有没有优势。
+
+实验设计
+设了三组对照：
+
+第一组Baseline1，用450维原始数据直接跑，不做任何平衡处理，不做特征筛选，模型用LightGBM。
+
+第二组Baseline2，用450维原始数据加SMOTE过采样做平衡，不做特征筛选，模型也用LightGBM。
+
+第三组Ours，用21维精选数据，平衡策略是Gaussian Copula，特征筛选用Adaptive Elastic Net加SHAP，模型同样用LightGBM。
+
+三组统一参数：train:test=8:2，random_state=42且stratify。LightGBM参数n_estimators=200，learning_rate=0.05，max_depth=6。
+
+结果
+Baseline1的AUC=0.8398，F1=0.5854，G-mean=0.6643。Baseline2的AUC=0.8505，F1=0.6319，G-mean=0.7055。Ours的AUC=0.9317，F1=0.8495，G-mean=0.8578。Ours比Baseline1 AUC提升10.9%，比Baseline2提升9.5%。
+
+可视化
+ROC_comparison.png是三组ROC曲线对比，灰虚线是Baseline1，蓝虚线是Baseline2，红实线是Ours。Radar_Chart_三大模型对比.png是AUC、F1、G-mean三维度雷达图，Ours区域用半透明红色填充。Confusion_Matrix_最终模型.png是最终模型2乘2混淆矩阵热力图，标了TP、TN、FP、FN数值和百分比。
+
+结论
+21维特征加Copula平衡的方案，AUC做到0.9317，比不做任何处理的Baseline1高了10.9%，比传统SMOTE过采样的Baseline2也高了9.5%。特征从450维压到21维，压缩率95.3%，同时预测性能还显著提升了。

@@ -1,0 +1,25 @@
+21个核心特征（SHAP重要性排序）:
+============================================================
+来源: 先用228维训练LightGBM → SHAP解释 → 选Top21
+
+ 1. DPC_WM                    (SHAP=0.4829)
+ 2. DPC_SP                    (SHAP=0.3953)
+ 3. DPC_ID                    (SHAP=0.1835)
+ 4. AAC_C                     (SHAP=0.1656)
+ 5. PseAAC_20_W               (SHAP=0.1649)
+ 6. AAC_Y                     (SHAP=0.1601)
+ 7. DPC_IC                    (SHAP=0.1585)
+ 8. DPC_DE                    (SHAP=0.1523)
+ 9. DPC_MW                    (SHAP=0.1479)
+10. AAC_W                     (SHAP=0.1448)
+11. DPC_WR                    (SHAP=0.1391)
+12. DPC_WH                    (SHAP=0.1388)
+13. PseAAC_theta_3            (SHAP=0.1371)
+14. PseAAC_20_C               (SHAP=0.1326)
+15. DPC_NM                    (SHAP=0.1205)
+16. PseAAC_20_E               (SHAP=0.1102)
+17. PseAAC_20_K               (SHAP=0.1091)
+18. DPC_WQ                    (SHAP=0.1074)
+19. DPC_FG                    (SHAP=0.1006)
+20. PseAAC_20_S               (SHAP=0.0995)
+21. DPC_DD                    (SHAP=0.0873)
